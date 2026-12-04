@@ -1,5 +1,5 @@
 const NOMINATIM_ENDPOINT = "https://nominatim.openstreetmap.org/search";
-const USER_AGENT = "PetaPeluang/1.0 (https://github.com/makhdanramadhan-ui/peta-peluang)";
+const USER_AGENT = "Radiusaha/1.0 (https://github.com/makhdanramadhan-ui/radiusaha)";
 const MIN_INTERVAL_MS = 1000;
 
 let lastRequestAt = 0;

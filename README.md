@@ -1,4 +1,6 @@
-# Peta Peluang
+# Radiusaha
+
+Cek persaingan sebelum buka usaha.
 
 Platform analisis kompetitor dan skor peluang bisnis berbasis lokasi (IT Competition 2026 — Cabang Web Development).
 

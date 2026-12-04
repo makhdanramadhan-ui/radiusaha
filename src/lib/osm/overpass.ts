@@ -90,7 +90,7 @@ export async function fetchOverpassPois(
         method: "POST",
         headers: {
           "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
-          "User-Agent": "PetaPeluang/1.0 (https://github.com/makhdanramadhan-ui/peta-peluang)",
+          "User-Agent": "Radiusaha/1.0 (https://github.com/makhdanramadhan-ui/radiusaha)",
         },
         body,
         signal: controller.signal,

@@ -24,7 +24,7 @@ function getClientIp(request: NextRequest): string {
 }
 
 function hashIp(ip: string): string {
-  const salt = process.env.IP_HASH_SALT ?? "peta-peluang-default-salt";
+  const salt = process.env.IP_HASH_SALT ?? "radiusaha-default-salt";
   return crypto.createHash("sha256").update(`${salt}:${ip}`).digest("hex");
 }
 
