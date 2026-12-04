@@ -11,7 +11,7 @@ Angka skor dihitung secara deterministik dari data OpenStreetMap (Overpass API) 
 - **Framework:** Next.js (App Router) + TypeScript strict + Tailwind CSS
 - **Database & Cache:** Supabase PostgreSQL (akses server-only via service role key, RLS aktif tanpa policy publik)
 - **Data Spasial:** Overpass API (rotasi 3 server + cache 7 hari + snapshot demo) & Nominatim
-- **AI:** Groq SDK (`llama-3.3-70b-versatile`) dengan fallback `@google/genai` (`gemini-2.5-flash`) + validasi Zod
+- **AI:** Groq SDK (`qwen/qwen3.8-27b`) dengan fallback `@google/genai` (`gemini-3.5-flash-lite`) + validasi Zod
 - **Testing & Kualitas:** Vitest, ESLint, Prettier, GitHub Actions
 
 ## Struktur Penting

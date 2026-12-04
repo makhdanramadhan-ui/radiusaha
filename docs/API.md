@@ -143,7 +143,7 @@ Semua endpoint berada di bawah `/api/...` dan berjalan di server (Next.js Route 
 - **Perilaku:**
   - Jika `ai_advice` sudah tersimpan di laporan dengan `business_plan` yang sama, langsung mengembalikan hasil tersimpan (`cached: true`) tanpa memanggil AI atau mengurangi kuota.
   - Rate limit per IP hash: default 10 permintaan/jam (`ai_usage`). Jika melebihi, mengembalikan `429`.
-  - Mencoba Groq terlebih dahulu (`llama-3.3-70b-versatile`), lalu fallback ke Gemini (`gemini-2.5-flash`). Jika keduanya gagal, mengembalikan `200` dengan `available: false` agar skor tetap tampil.
+  - Mencoba Groq terlebih dahulu (`qwen/qwen3.8-27b`), lalu fallback ke Gemini (`gemini-3.5-flash-lite`). Jika keduanya gagal, mengembalikan `200` dengan `available: false` agar skor tetap tampil.
 - **Response `200` (berhasil):**
   ```json
   {

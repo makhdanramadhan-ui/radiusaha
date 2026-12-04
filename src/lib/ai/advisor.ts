@@ -90,7 +90,7 @@ async function callGroqOnce(userContent: string): Promise<string> {
   }
 
   const client = new Groq({ apiKey });
-  const model = process.env.GROQ_MODEL ?? "llama-3.3-70b-versatile";
+  const model = process.env.GROQ_MODEL ?? "qwen/qwen3.8-27b";
 
   const completion = await client.chat.completions.create({
     model,
@@ -117,14 +117,14 @@ async function callGeminiOnce(userContent: string): Promise<string> {
   }
 
   const ai = new GoogleGenAI({ apiKey });
-  const model = process.env.GEMINI_MODEL ?? "gemini-2.5-flash";
+  const model = process.env.GEMINI_MODEL ?? "gemini-3.5-flash-lite";
 
   const response = await ai.models.generateContent({
     model,
     contents: `${SYSTEM_PROMPT}\n\nData analisis:\n${userContent}`,
     config: {
       temperature: 0.3,
-      maxOutputTokens: 700,
+      maxOutputTokens: 1500,
       responseMimeType: "application/json",
     },
   });
