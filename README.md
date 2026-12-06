@@ -17,10 +17,12 @@ Angka skor dihitung secara deterministik dari data OpenStreetMap (Overpass API) 
 ## Struktur Penting
 
 - `src/lib/scoring/` — Modul rumus skor murni (tanpa dependensi framework, siap dipanggil skrip kalibrasi `scripts/calibrate.ts`)
+- `src/lib/finance/breakEven.ts` — Modul kalkulasi simulasi balik modal (break-even)
 - `src/lib/osm/` — Klien Overpass (rotasi server), Nominatim (rate limit 1 req/detik), dan pembaca snapshot demo
 - `src/lib/ai/advisor.ts` — Klien Groq -> Gemini dengan validasi skema Zod
 - `src/app/api/` — Endpoint backend (`docs/API.md`)
 - `supabase/migrations/` — Skema SQL tabel `overpass_cache`, `reports`, `manual_competitors`, `ai_usage`
+- `data/izin-usaha.json` — Daftar persyaratan izin usaha per kategori dari sumber resmi pemerintah
 - `data/snapshots/` — Snapshot JSON Overpass nyata sebagai cadangan terakhir
 
 ## Instalasi Lokal

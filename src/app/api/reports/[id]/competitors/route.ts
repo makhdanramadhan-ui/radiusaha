@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { handleApiError } from "@/lib/api/http";
-import { BUSINESS_CATEGORIES } from "@/lib/scoring";
+import { BUSINESS_CATEGORIES, isWithinIndonesia } from "@/lib/scoring";
 import { getSupabaseAdmin } from "@/lib/supabase/server";
 import {
   getReportWithCompetitors,
@@ -42,6 +42,10 @@ export async function POST(
     const { id } = await context.params;
     const body: unknown = await request.json();
     const input = AddCompetitorSchema.parse(body);
+
+    if (!isWithinIndonesia(input.lat, input.lng)) {
+      return NextResponse.json({ error: "Lokasi di luar wilayah Indonesia" }, { status: 422 });
+    }
 
     const existing = await getReportWithCompetitors(id);
     if (!existing) {

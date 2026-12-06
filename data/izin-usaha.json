@@ -1,0 +1,194 @@
+{
+  "kuliner": [
+    {
+      "nama": "Nomor Induk Berusaha (NIB)",
+      "instansi": "Kementerian Investasi/BKPM (OSS-RBA)",
+      "wajib": true,
+      "keterangan": "Identitas berusaha resmi bagi seluruh pelaku usaha mikro, kecil, maupun menengah.",
+      "sumber": "https://oss.go.id",
+      "diverifikasiPada": "2026-12-06"
+    },
+    {
+      "nama": "Sertifikat Halal",
+      "instansi": "BPJPH Kementerian Agama",
+      "wajib": true,
+      "keterangan": "Produk makanan dan minuman wajib bersertifikat halal, tersedia jalur self-declare bagi UMK.",
+      "sumber": "https://halal.go.id",
+      "diverifikasiPada": "2026-12-06"
+    },
+    {
+      "nama": "Sertifikat Laik Higiene Sanitasi (SLHS)",
+      "instansi": "Kementerian Kesehatan / Dinas Kesehatan Kab/Kota",
+      "wajib": false,
+      "keterangan": "Diperlukan bagi restoran atau rumah makan siap saji sebagai bukti pemenuhan standar kebersihan pangan.",
+      "sumber": "https://oss.go.id",
+      "diverifikasiPada": "2026-12-06"
+    },
+    {
+      "nama": "SPP-IRT (PIRT)",
+      "instansi": "Badan POM / Dinas Kesehatan Kab/Kota",
+      "wajib": false,
+      "keterangan": "Wajib bagi usaha kuliner rumahan yang memproduksi pangan olahan dalam kemasan eceran.",
+      "sumber": "https://sppirt.pom.go.id",
+      "diverifikasiPada": "2026-12-06"
+    }
+  ],
+  "kafe": [
+    {
+      "nama": "Nomor Induk Berusaha (NIB)",
+      "instansi": "Kementerian Investasi/BKPM (OSS-RBA)",
+      "wajib": true,
+      "keterangan": "Identitas berusaha resmi yang sekaligus mencakup SPPL untuk usaha berisiko rendah.",
+      "sumber": "https://oss.go.id",
+      "diverifikasiPada": "2026-12-06"
+    },
+    {
+      "nama": "Sertifikat Halal",
+      "instansi": "BPJPH Kementerian Agama",
+      "wajib": true,
+      "keterangan": "Produk minuman dan makanan olahan di kafe wajib bersertifikat halal, termasuk melalui skema self-declare UMK.",
+      "sumber": "https://halal.go.id",
+      "diverifikasiPada": "2026-12-06"
+    },
+    {
+      "nama": "Sertifikat Laik Higiene Sanitasi (SLHS)",
+      "instansi": "Kementerian Kesehatan / Dinas Kesehatan Kab/Kota",
+      "wajib": false,
+      "keterangan": "Perizinan penunjang usaha di OSS yang membuktikan kafe memenuhi standar higiene sanitasi pangan.",
+      "sumber": "https://oss.go.id",
+      "diverifikasiPada": "2026-12-06"
+    }
+  ],
+  "minimarket": [
+    {
+      "nama": "Nomor Induk Berusaha (NIB)",
+      "instansi": "Kementerian Investasi/BKPM (OSS-RBA)",
+      "wajib": true,
+      "keterangan": "Legalitas dasar berusaha melalui sistem OSS-RBA sesuai kode KBLI perdagangan eceran.",
+      "sumber": "https://oss.go.id",
+      "diverifikasiPada": "2026-12-06"
+    },
+    {
+      "nama": "Izin Usaha Toko Swalayan & Kesesuaian Tata Ruang",
+      "instansi": "DPMPTSP Kab/Kota (via OSS-RBA)",
+      "wajib": true,
+      "keterangan": "Minimarket wajib memenuhi ketentuan penataan, zonasi RTRW/RDTR, dan kemitraan UMK sesuai Permendag 23/2021.",
+      "sumber": "https://oss.go.id",
+      "diverifikasiPada": "2026-12-06"
+    },
+    {
+      "nama": "SPPL (Surat Pernyataan Pengelolaan Lingkungan)",
+      "instansi": "Kementerian LHK / OSS-RBA",
+      "wajib": true,
+      "keterangan": "Pernyataan kesanggupan pengelolaan lingkungan yang terbit terintegrasi dengan NIB di OSS.",
+      "sumber": "https://oss.go.id",
+      "diverifikasiPada": "2026-12-06"
+    }
+  ],
+  "laundry": [
+    {
+      "nama": "Nomor Induk Berusaha (NIB)",
+      "instansi": "Kementerian Investasi/BKPM (OSS-RBA)",
+      "wajib": true,
+      "keterangan": "Identitas resmi pelaku usaha jasa pencucian yang diterbitkan gratis melalui portal OSS-RBA.",
+      "sumber": "https://oss.go.id",
+      "diverifikasiPada": "2026-12-06"
+    },
+    {
+      "nama": "SPPL (Surat Pernyataan Pengelolaan Lingkungan)",
+      "instansi": "Kementerian LHK / OSS-RBA",
+      "wajib": true,
+      "keterangan": "Komitmen pengelolaan limbah cair domestik dan kebersihan lingkungan yang terintegrasi dengan NIB.",
+      "sumber": "https://oss.go.id",
+      "diverifikasiPada": "2026-12-06"
+    }
+  ],
+  "fotokopi": [
+    {
+      "nama": "Nomor Induk Berusaha (NIB)",
+      "instansi": "Kementerian Investasi/BKPM (OSS-RBA)",
+      "wajib": true,
+      "keterangan": "Legalitas utama usaha jasa fotokopi dan alat tulis yang diterbitkan melalui OSS-RBA.",
+      "sumber": "https://oss.go.id",
+      "diverifikasiPada": "2026-12-06"
+    },
+    {
+      "nama": "SPPL (Surat Pernyataan Pengelolaan Lingkungan)",
+      "instansi": "Kementerian LHK / OSS-RBA",
+      "wajib": true,
+      "keterangan": "Pernyataan kesanggupan pengelolaan lingkungan hidup yang otomatis menyatu dengan NIB risiko rendah.",
+      "sumber": "https://oss.go.id",
+      "diverifikasiPada": "2026-12-06"
+    }
+  ],
+  "apotek": [
+    {
+      "nama": "Nomor Induk Berusaha (NIB)",
+      "instansi": "Kementerian Investasi/BKPM (OSS-RBA)",
+      "wajib": true,
+      "keterangan": "Identitas pelaku usaha yang menjadi syarat awal pengajuan izin fasilitas pelayanan kefarmasian di OSS.",
+      "sumber": "https://oss.go.id",
+      "diverifikasiPada": "2026-12-06"
+    },
+    {
+      "nama": "Surat Izin Apotek (SIA) / Sertifikat Standar",
+      "instansi": "Kementerian Kesehatan & Dinas Kesehatan Kab/Kota (via OSS)",
+      "wajib": true,
+      "keterangan": "Izin operasional wajib bagi sarana apotek setelah verifikasi standar sarana prasarana sesuai Permenkes 14/2021.",
+      "sumber": "https://oss.go.id",
+      "diverifikasiPada": "2026-12-06"
+    },
+    {
+      "nama": "Surat Izin Praktik Apoteker (SIPA)",
+      "instansi": "Dinas Kesehatan Kab/Kota / PTSP",
+      "wajib": true,
+      "keterangan": "Wajib dimiliki Apoteker Penanggung Jawab yang berpraktik di apotek tersebut.",
+      "sumber": "https://jdih.kemkes.go.id",
+      "diverifikasiPada": "2026-12-06"
+    },
+    {
+      "nama": "SPPL (Surat Pernyataan Pengelolaan Lingkungan)",
+      "instansi": "Kementerian LHK / OSS-RBA",
+      "wajib": true,
+      "keterangan": "Dokumen kesanggupan pengelolaan lingkungan yang dipersyaratkan dalam pengajuan izin apotek di OSS.",
+      "sumber": "https://oss.go.id",
+      "diverifikasiPada": "2026-12-06"
+    }
+  ],
+  "barbershop": [
+    {
+      "nama": "Nomor Induk Berusaha (NIB)",
+      "instansi": "Kementerian Investasi/BKPM (OSS-RBA)",
+      "wajib": true,
+      "keterangan": "Legalitas dasar usaha jasa pangkas rambut atau salon melalui sistem OSS-RBA.",
+      "sumber": "https://oss.go.id",
+      "diverifikasiPada": "2026-12-06"
+    },
+    {
+      "nama": "SPPL (Surat Pernyataan Pengelolaan Lingkungan)",
+      "instansi": "Kementerian LHK / OSS-RBA",
+      "wajib": true,
+      "keterangan": "Pernyataan kesanggupan pengelolaan lingkungan hidup yang terbit bersamaan dengan NIB risiko rendah.",
+      "sumber": "https://oss.go.id",
+      "diverifikasiPada": "2026-12-06"
+    }
+  ],
+  "bengkel": [
+    {
+      "nama": "Nomor Induk Berusaha (NIB)",
+      "instansi": "Kementerian Investasi/BKPM (OSS-RBA)",
+      "wajib": true,
+      "keterangan": "Legalitas resmi usaha perawatan dan perbaikan sepeda motor melalui portal OSS-RBA.",
+      "sumber": "https://oss.go.id",
+      "diverifikasiPada": "2026-12-06"
+    },
+    {
+      "nama": "SPPL (Surat Pernyataan Pengelolaan Lingkungan)",
+      "instansi": "Kementerian LHK / OSS-RBA",
+      "wajib": true,
+      "keterangan": "Pernyataan kesanggupan pengelolaan lingkungan termasuk penanganan oli bekas yang terintegrasi di OSS.",
+      "sumber": "https://oss.go.id",
+      "diverifikasiPada": "2026-12-06"
+    }
+  ]
+}

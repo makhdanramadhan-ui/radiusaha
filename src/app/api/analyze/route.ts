@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { handleApiError } from "@/lib/api/http";
 import { fetchOverpassPois, loadDemoSnapshot, OverpassError } from "@/lib/osm";
-import { loadCalibration, scoreLocation, type RawPoi } from "@/lib/scoring";
+import { isWithinIndonesia, loadCalibration, scoreLocation, type RawPoi } from "@/lib/scoring";
 import { getSupabaseAdmin } from "@/lib/supabase/server";
 import { stripRawPois, type StoredScoresPayload } from "@/lib/supabase/reports";
 
@@ -31,6 +31,10 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
   try {
     const body: unknown = await request.json();
     const input = AnalyzeBodySchema.parse(body);
+
+    if (!isWithinIndonesia(input.lat, input.lng)) {
+      return NextResponse.json({ error: "Lokasi di luar wilayah Indonesia" }, { status: 422 });
+    }
 
     const supabase = getSupabaseAdmin();
     const cacheKey = buildCacheKey(input.lat, input.lng, input.radiusKm);

@@ -26,3 +26,7 @@ export function distanceFactor(distanceKm: number, radiusKm: number): number {
   }
   return Math.max(0, 1 - distanceKm / radiusKm);
 }
+
+export function isWithinIndonesia(lat: number, lng: number): boolean {
+  return lat >= -11 && lat <= 6 && lng >= 95 && lng <= 141;
+}

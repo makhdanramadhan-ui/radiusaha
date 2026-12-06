@@ -1,7 +1,18 @@
 import { GoogleGenAI } from "@google/genai";
 import Groq from "groq-sdk";
 import { z } from "zod";
+import type { BreakEvenResult } from "@/lib/finance/breakEven";
+import { BreakEvenInputSchema } from "@/lib/finance/breakEven";
 import type { ConfidenceLevel, ScoringResult } from "@/lib/scoring";
+
+export const AdviceBodySchema = z
+  .object({
+    jenis: z.string().trim().max(100).optional(),
+    modal: z.number().nonnegative().optional(),
+    target: z.string().trim().max(100).optional(),
+    simulasi: BreakEvenInputSchema.optional(),
+  })
+  .optional();
 
 export const AiAdviceSchema = z.object({
   kelebihan: z.array(z.string().min(1)).min(1).max(6),
@@ -22,6 +33,7 @@ export type AiInputPayload = {
   radius_km: number;
   keyakinan_data: ConfidenceLevel;
   rencana_user: BusinessPlanInput;
+  simulasi?: BreakEvenResult;
   kategori: Array<{
     nama: string;
     skor: number | null;
@@ -48,8 +60,9 @@ export type AiAdvisorResult =
 const SYSTEM_PROMPT = `Kamu adalah konsultan bisnis UMKM di Indonesia.
 Tugasmu menjelaskan hasil analisis lokasi dalam bahasa Indonesia yang ringkas, jelas, dan konkret.
 Aturan wajib:
-1. HANYA gunakan angka yang ada di JSON input (skor, permintaan, persaingan, jumlah_kompetitor, kepadatan_per_km2, radius_km). Jangan pernah mengarang angka baru.
-2. Jawab HANYA dengan JSON valid tanpa markdown atau teks tambahan, sesuai skema:
+1. HANYA gunakan angka yang ada di JSON input (skor, permintaan, persaingan, jumlah_kompetitor, kepadatan_per_km2, radius_km, serta seluruh angka pada objek simulasi jika tersedia). Jangan pernah mengarang angka baru.
+2. Jika objek simulasi tersedia, sebutkan angka hasil simulasi balik modal (seperti omzetBulanan, labaBersihBulanan, bepBulan, unitImpasPerBulan, status) secara akurat dalam penjelasanmu.
+3. Jawab HANYA dengan JSON valid tanpa markdown atau teks tambahan, sesuai skema:
 {"kelebihan": ["..."], "risiko": ["..."], "strategi": ["..."]}
 Masing-masing berisi 2-4 poin singkat.`;
 
@@ -57,12 +70,14 @@ export function buildAiPayload(
   address: string | null,
   scores: ScoringResult,
   businessPlan?: BusinessPlanInput | null,
+  simulasi?: BreakEvenResult,
 ): AiInputPayload {
   return {
     lokasi: address || `${scores.point.lat.toFixed(4)}, ${scores.point.lng.toFixed(4)}`,
     radius_km: scores.radiusKm,
     keyakinan_data: scores.confidence.level,
     rencana_user: businessPlan ?? {},
+    ...(simulasi ? { simulasi } : {}),
     kategori: scores.categories.map((c) => ({
       nama: c.name,
       skor: c.score,

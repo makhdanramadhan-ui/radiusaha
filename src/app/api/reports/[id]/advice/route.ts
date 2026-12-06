@@ -1,18 +1,15 @@
 import crypto from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
-import { z } from "zod";
-import { buildAiPayload, generateBusinessAdvice, type BusinessPlanInput } from "@/lib/ai/advisor";
+import {
+  AdviceBodySchema,
+  buildAiPayload,
+  generateBusinessAdvice,
+  type BusinessPlanInput,
+} from "@/lib/ai/advisor";
 import { handleApiError } from "@/lib/api/http";
+import { computeBreakEven } from "@/lib/finance/breakEven";
 import { getSupabaseAdmin } from "@/lib/supabase/server";
 import { getReportWithCompetitors, stripRawPois } from "@/lib/supabase/reports";
-
-const AdviceBodySchema = z
-  .object({
-    jenis: z.string().trim().max(100).optional(),
-    modal: z.number().nonnegative().optional(),
-    target: z.string().trim().max(100).optional(),
-  })
-  .optional();
 
 function getClientIp(request: NextRequest): string {
   const forwarded = request.headers.get("x-forwarded-for");
@@ -48,7 +45,25 @@ export async function POST(
     if (rawBody.trim().length > 0) {
       body = JSON.parse(rawBody);
     }
-    const parsedPlan = AdviceBodySchema.parse(body);
+    const parsedBody = AdviceBodySchema.parse(body);
+
+    const hasBusinessPlanFields =
+      parsedBody !== undefined &&
+      (parsedBody.jenis !== undefined ||
+        parsedBody.modal !== undefined ||
+        parsedBody.target !== undefined);
+
+    const parsedPlan: BusinessPlanInput | undefined = hasBusinessPlanFields
+      ? {
+          jenis: parsedBody.jenis,
+          modal: parsedBody.modal,
+          target: parsedBody.target,
+        }
+      : undefined;
+
+    const simulasiResult = parsedBody?.simulasi
+      ? computeBreakEven(parsedBody.simulasi)
+      : undefined;
 
     const existing = await getReportWithCompetitors(id);
     if (!existing) {
@@ -57,7 +72,7 @@ export async function POST(
 
     const { report } = existing;
 
-    if (report.ai_advice && sameBusinessPlan(report.business_plan, parsedPlan)) {
+    if (!simulasiResult && report.ai_advice && sameBusinessPlan(report.business_plan, parsedPlan)) {
       return NextResponse.json({
         available: true,
         provider: "cache",
@@ -95,10 +110,10 @@ export async function POST(
 
     const effectivePlan = parsedPlan ?? report.business_plan ?? undefined;
     const publicScores = stripRawPois(report.scores);
-    const aiPayload = buildAiPayload(report.address, publicScores, effectivePlan);
+    const aiPayload = buildAiPayload(report.address, publicScores, effectivePlan, simulasiResult);
     const result = await generateBusinessAdvice(aiPayload);
 
-    if (result.available) {
+    if (result.available && !simulasiResult) {
       await supabase
         .from("reports")
         .update({

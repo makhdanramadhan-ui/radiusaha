@@ -80,3 +80,72 @@ describe("generateBusinessAdvice", () => {
     });
   });
 });
+
+describe("AdviceBodySchema and buildAiPayload", () => {
+  it("validates advice request with and without simulasi", async () => {
+    const { AdviceBodySchema, buildAiPayload } = await import("./advisor");
+
+    expect(AdviceBodySchema.parse(undefined)).toBeUndefined();
+    expect(
+      AdviceBodySchema.parse({
+        jenis: "Kafe",
+        modal: 15_000_000,
+        target: "Mahasiswa",
+      }),
+    ).toEqual({
+      jenis: "Kafe",
+      modal: 15_000_000,
+      target: "Mahasiswa",
+    });
+
+    const withSimulasi = AdviceBodySchema.parse({
+      jenis: "Kafe",
+      simulasi: {
+        modalAwal: 15_000_000,
+        hargaJual: 20_000,
+        hppPerUnit: 8_000,
+        biayaBulanan: 3_000_000,
+        penjualanPerHari: 25,
+      },
+    });
+
+    expect(withSimulasi?.simulasi?.hariBukaPerBulan).toBe(26);
+
+    expect(() =>
+      AdviceBodySchema.parse({
+        simulasi: {
+          modalAwal: -100,
+          hargaJual: 20_000,
+          hppPerUnit: 8_000,
+          biayaBulanan: 3_000_000,
+          penjualanPerHari: 25,
+        },
+      }),
+    ).toThrow();
+
+    const payload = buildAiPayload(
+      "Indramayu",
+      {
+        point: { lat: -6.4086, lng: 108.282 },
+        radiusKm: 1,
+        confidence: { level: "Rendah", totalBusinesses: 1, scaledCount: 1 },
+        totalBusinesses: 1,
+        categories: [],
+        competitors: [],
+        demandPoints: [],
+      },
+      { jenis: "Kafe" },
+      {
+        labaKotorPerUnit: 12_000,
+        unitPerBulan: 650,
+        omzetBulanan: 13_000_000,
+        labaBersihBulanan: 4_800_000,
+        bepBulan: 3.2,
+        unitImpasPerBulan: 250,
+        status: "untung",
+      },
+    );
+
+    expect(payload.simulasi?.bepBulan).toBe(3.2);
+  });
+});

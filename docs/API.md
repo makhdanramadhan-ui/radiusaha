@@ -79,6 +79,7 @@ Semua endpoint berada di bawah `/api/...` dan berjalan di server (Next.js Route 
   }
   ```
   `dataSource` bernilai `"cache"`, `"overpass"`, atau `"snapshot"`. Jika `data/calibration.json` belum ada atau kunci kategori belum terisi, `score` dan `label` bernilai `null`.
+- **Response `422`:** `{ "error": "Lokasi di luar wilayah Indonesia" }` jika koordinat berada di luar batas Indonesia (lat `-11..6`, lng `95..141`).
 
 ## 3. Ambil Laporan
 
@@ -123,6 +124,7 @@ Semua endpoint berada di bawah `/api/...` dan berjalan di server (Next.js Route 
   ```
   `category` harus salah satu dari: `kuliner`, `kafe`, `minimarket`, `laundry`, `fotokopi`, `apotek`, `barbershop`, `bengkel`.
 - **Response `201`:** `{ "competitor": {...}, "scores": {...} }`
+- **Response `422`:** `{ "error": "Lokasi di luar wilayah Indonesia" }` jika koordinat berada di luar batas Indonesia (lat `-11..6`, lng `95..141`).
 
 ### Hapus Kompetitor Manual (Otomatis Hitung Ulang Skor)
 
@@ -137,11 +139,20 @@ Semua endpoint berada di bawah `/api/...` dan berjalan di server (Next.js Route 
   {
     "jenis": "Fotokopi / ATK",
     "modal": 15000000,
-    "target": "Mahasiswa"
+    "target": "Mahasiswa",
+    "simulasi": {
+      "modalAwal": 15000000,
+      "hargaJual": 20000,
+      "hppPerUnit": 8000,
+      "biayaBulanan": 3000000,
+      "penjualanPerHari": 25,
+      "hariBukaPerBulan": 26
+    }
   }
   ```
 - **Perilaku:**
-  - Jika `ai_advice` sudah tersimpan di laporan dengan `business_plan` yang sama, langsung mengembalikan hasil tersimpan (`cached: true`) tanpa memanggil AI atau mengurangi kuota.
+  - Jika `simulasi` disertakan, server menghitung `computeBreakEven(simulasi)` dan menyertakan hasilnya ke JSON input AI, serta melewati pembacaan/penulisan cache `ai_advice` agar hasil tetap sesuai dengan skenario simulasi tersebut.
+  - Jika `simulasi` tidak disertakan dan `ai_advice` sudah tersimpan di laporan dengan `business_plan` yang sama, langsung mengembalikan hasil tersimpan (`cached: true`) tanpa memanggil AI atau mengurangi kuota.
   - Rate limit per IP hash: default 10 permintaan/jam (`ai_usage`). Jika melebihi, mengembalikan `429`.
   - Mencoba Groq terlebih dahulu (`qwen/qwen3.8-27b`), lalu fallback ke Gemini (`gemini-3.5-flash-lite`). Jika keduanya gagal, mengembalikan `200` dengan `available: false` agar skor tetap tampil.
 - **Response `200` (berhasil):**
@@ -158,7 +169,60 @@ Semua endpoint berada di bawah `/api/...` dan berjalan di server (Next.js Route 
   }
   ```
 
-## 6. Cron Keepalive & Pembersih Cache
+## 6. Simulasi Balik Modal (Break-Even)
+
+- **Endpoint:** `POST /api/simulate`
+- **Body:**
+  ```json
+  {
+    "modalAwal": 15000000,
+    "hargaJual": 20000,
+    "hppPerUnit": 8000,
+    "biayaBulanan": 3000000,
+    "penjualanPerHari": 25,
+    "hariBukaPerBulan": 26
+  }
+  ```
+  `hariBukaPerBulan` opsional (1–31, default `26`).
+- **Response `200`:**
+  ```json
+  {
+    "labaKotorPerUnit": 12000,
+    "unitPerBulan": 650,
+    "omzetBulanan": 13000000,
+    "labaBersihBulanan": 4800000,
+    "bepBulan": 3.2,
+    "unitImpasPerBulan": 250,
+    "status": "untung"
+  }
+  ```
+  `bepBulan` bernilai `null` jika `labaBersihBulanan <= 0`; `unitImpasPerBulan` bernilai `null` jika `labaKotorPerUnit <= 0`; `status` bernilai `"untung"`, `"impas"`, atau `"rugi"`.
+- **Response `400`:** `{ "error": "Input tidak valid", "details": [...] }` jika input tidak memenuhi skema.
+
+## 7. Daftar Perizinan Usaha
+
+- **Endpoint:** `GET /api/permits?kategori=<id>`
+- **Query Params:**
+  - `kategori` (wajib): salah satu dari `kuliner`, `kafe`, `minimarket`, `laundry`, `fotokopi`, `apotek`, `barbershop`, `bengkel`.
+- **Response `200`:**
+  ```json
+  {
+    "kategori": "kafe",
+    "items": [
+      {
+        "nama": "Nomor Induk Berusaha (NIB)",
+        "instansi": "Kementerian Investasi/BKPM (OSS-RBA)",
+        "wajib": true,
+        "keterangan": "Identitas berusaha resmi yang sekaligus mencakup SPPL untuk usaha berisiko rendah.",
+        "sumber": "https://oss.go.id",
+        "diverifikasiPada": "2026-12-06"
+      }
+    ]
+  }
+  ```
+- **Response `404`:** `{ "error": "Kategori izin tidak ditemukan" }` jika kategori tidak dikenal.
+
+## 8. Cron Keepalive & Pembersih Cache
 
 - **Endpoint:** `GET /api/cron/keepalive`
 - **Header Wajib:** `Authorization: Bearer <CRON_SECRET>`
